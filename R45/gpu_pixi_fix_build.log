@@ -1,0 +1,24 @@
+ssh-agent 已有 key: 4096 SHA256:D6rJ7yejvIGWVpbFq4NwPvQpZB86pdBVnOneUhTbvkw edwardlou58@gmail.com (RSA)
+[2026-11-25 05:37:56] 设置 GitHub Token...
+从文件 ./.github_token 读取
+GitHub Token 已设置，长度: 93
+[2026-11-25 05:37:56] GitHub Token 设置完成
+
+========================================
+  构建配置摘要
+========================================
+镜像源: china
+HTTP 代理: http://10.20.13.163:7890
+GitHub 代理: http://10.20.13.163:7890
+构建阶段: 3
+构建 GPU: true
+构建 Final: true
+日志目录: /home/bio/software/Rbio/R45/.test/logs/docker_build
+========================================
+非交互模式，自动确认...
+
+[2026-11-25 05:37:56] 构建任务启动
+配置文件: /home/bio/software/Rbio/R45/.test/logs/docker_build/build_config_20261125_053756.txt
+
+[2026-11-25 05:37:56] 开始构建 Stage 3b: rbio:gpubase
+ERROR: 依赖镜像 r-bio:R 不存在

@@ -1,0 +1,846 @@
+ssh-agent 已有 key: 4096 SHA256:D6rJ7yejvIGWVpbFq4NwPvQpZB86pdBVnOneUhTbvkw edwardlou58@gmail.com (RSA)
+[2026-11-25 06:11:54] 设置 GitHub Token...
+从文件 ./.github_token 读取
+GitHub Token 已设置，长度: 93
+[2026-11-25 06:11:54] GitHub Token 设置完成
+
+========================================
+  构建配置摘要
+========================================
+镜像源: china
+HTTP 代理: http://10.20.13.163:7890
+GitHub 代理: http://10.20.13.163:7890
+构建阶段: 3
+构建 GPU: true
+构建 Final: true
+日志目录: /home/bio/software/Rbio/R46/.test/logs/docker_build
+========================================
+非交互模式，自动确认...
+
+[2026-11-25 06:11:54] 构建任务启动
+配置文件: /home/bio/software/Rbio/R46/.test/logs/docker_build/build_config_20261125_061154.txt
+
+[2026-11-25 06:11:54] 开始构建 Stage 3b: rbio_r46:gpu
+日志文件: /home/bio/software/Rbio/R46/.test/logs/docker_build/Rbio_gpu_20261125_061154.log
+构建参数: --build-arg mirror=china --build-arg CRAN_URL=https://mirrors.tuna.tsinghua.edu.cn/CRAN --build-arg BIOC_URL=https://mirrors.westlake.edu.cn/bioconductor --build-arg APT_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ubuntu --build-arg PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple --build-arg PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn --build-arg GITHUB_TOKEN=***REMOVED*** --build-arg http_proxy=http://10.20.13.163:7890 --build-arg https_proxy=http://10.20.13.163:7890 --build-arg github_proxy=http://10.20.13.163:7890
+#0 building with "default" instance using docker driver
+
+#1 [pixi-bin 1/1] FROM ghcr.io/prefix-dev/pixi:latest
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Rbio_gpu.dockerfile
+#2 transferring dockerfile: 8.76kB done
+#2 WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ARG "GITHUB_TOKEN") (line 23)
+#2 WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "GITHUB_TOKEN") (line 34)
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/prefix-dev/pixi:latest
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/rbio_r46:R
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [gpubase  1/16] FROM docker.io/library/rbio_r46:R
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 3.56kB 0.1s done
+#7 DONE 0.1s
+
+#8 [gpubase  3/16] RUN wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb &&     dpkg -i cuda-keyring_1.1-1_all.deb &&     rm cuda-keyring_1.1-1_all.deb
+#8 CACHED
+
+#9 [gpubase 14/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir     cudf-cu13     cuml-cu13     cugraph-cu13     cuvs-cu13     rapids
+#9 CACHED
+
+#10 [gpubase  8/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir --upgrade setuptools pip wheel
+#10 CACHED
+
+#11 [gpubase 10/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir     torch torchvision torchaudio     --extra-index-url https://download.pytorch.org/whl/cu130
+#11 CACHED
+
+#12 [gpubase  5/16] RUN ln -s /usr/local/cuda-13.0 /usr/local/cuda
+#12 CACHED
+
+#13 [gpubase 15/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir     rapids-singlecell     torch-geometric
+#13 CACHED
+
+#14 [gpubase  7/16] RUN echo "bokeh<=3.6.3" > /tmp/constraints.txt &&     echo "holoviews<1.21.0" >> /tmp/constraints.txt &&     echo "scikit-image<0.26.0,>=0.25.0" >> /tmp/constraints.txt &&     echo "cupy-cuda13x>=13.6.0" >> /tmp/constraints.txt &&     echo "shapely<2.1.0" >> /tmp/constraints.txt &&     echo "nvidia-nvimgcodec-cu13<0.8.0,>=0.7.0" >> /tmp/constraints.txt
+#14 CACHED
+
+#15 [gpubase  2/16] RUN apt-get update && apt-get install -y --no-install-recommends     wget     gnupg     && rm -rf /var/lib/apt/lists/*
+#15 CACHED
+
+#16 [gpubase  4/16] RUN apt-get update &&     apt-get install -y --no-install-recommends     cuda-toolkit-13-0     locales &&     locale-gen en_US.UTF-8
+#16 CACHED
+
+#17 [gpubase 13/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir     cuda-python==13.5.0     cuda-bindings==13.5.0
+#17 CACHED
+
+#18 [gpubase  9/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir     "bokeh<=3.6.3"     "holoviews<1.21.0"     "scikit-image<0.26.0,>=0.25.0"     "shapely<2.1.0"     "nvidia-nvimgcodec-cu13<0.8.0,>=0.7.0"
+#18 CACHED
+
+#19 [gpubase 12/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir cupy-cuda13x
+#19 CACHED
+
+#20 [gpubase  6/16] RUN apt-get update &&     apt-get install -y --no-install-recommends     libcudnn9-cuda-13     libcudnn9-dev-cuda-13     libcusparse-dev-13-0     libcublas-dev-13-0     libcurand-dev-13-0     libcufft-dev-13-0     && rm -rf /var/lib/apt/lists/*
+#20 CACHED
+
+#21 [pixi 1/4] COPY --from=pixi-bin /usr/local/bin/pixi /usr/local/bin/pixi
+#21 CACHED
+
+#22 [gpubase 16/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir     "scanpy>=1.12"     "anndata>=0.10"     scipy pandas numpy matplotlib seaborn     h5py tables zarr pyarrow scrublet     adjustText joblib pydot python-igraph     leidenalg louvain umap-learn phate     "scvi-tools>=1.2.0"     cellbender cell2location     muon flowio FlowKit     PyCytoData PhenoGraph     harmonypy bbknn scirpy pertpy cellrank liana     snapatac2 ktplotspy cellphonedb     scvelo squidpy gseapy decoupler     rpy2 anndata2ri     pydeseq2 pybiomart diffxpy     statsmodels statannotations pingouin     pynndescent scikit-network scikit-learn     scikit-misc scikit-survival     google-generativeai python-dotenv     ipykernel ipywidgets jupyterlab     nbformat nbconvert
+#22 CACHED
+
+#23 [gpubase 11/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir "jax[cuda13]"
+#23 CACHED
+
+#24 [pixi 2/4] WORKDIR /opt/scverse
+#24 CACHED
+
+#25 [pixi 3/4] COPY external_files/pixi_env/pixi.toml pixi.toml
+#25 DONE 0.5s
+
+#26 [pixi 4/4] RUN pixi install --all && (pixi clean cache -y || true)
+#26 345.1  WARN Skipped running the post-link scripts because `run-post-link-scripts` = `false`
+#26 345.1 	- bin/.gtk3-post-link.sh
+#26 345.1 
+#26 345.1 To enable them, run:
+#26 345.1 	pixi config set --local run-post-link-scripts insecure
+#26 345.1 
+#26 345.1 More info:
+#26 345.1 	https://pixi.sh/latest/reference/pixi_configuration/#run-post-link-scripts
+#26 345.1 
+#26 421.1  WARN The package `pegasuspy==1.10.2` does not have an extra named `scvi-tools`
+#26 421.1  WARN The package `pegasuspy==1.10.2` does not have an extra named `pydeseq2`
+#26 421.1  WARN The package `pegasuspy==1.10.2` does not have an extra named `gseapy`
+#26 421.1  WARN The package `pegasuspy==1.10.2` does not have an extra named `forceatlas2-python`
+#26 421.1  WARN The package `pandas==2.2.2` does not have an extra named `parquet`
+#26 421.1  WARN The package `pegasuspy==1.10.2` does not have an extra named `harmony-pytorch`
+#26 421.1  WARN The package `pegasuspy==1.10.2` does not have an extra named `nmf-torch`
+#26 495.4  WARN Skipped running the post-link scripts because `run-post-link-scripts` = `false`
+#26 495.4 	- bin/.gtk3-post-link.sh
+#26 495.4 
+#26 495.4 To enable them, run:
+#26 495.4 	pixi config set --local run-post-link-scripts insecure
+#26 495.4 
+#26 495.4 More info:
+#26 495.4 	https://pixi.sh/latest/reference/pixi_configuration/#run-post-link-scripts
+#26 495.4 
+#26 579.5  WARN PyPI package files will overwrite files installed by conda packages:
+#26 579.5   - PyPI package 'numpy' overwrites conda package 'numpy':
+#26 579.5     - lib/python3.12/site-packages/numpy/__config__.py
+#26 579.5     - lib/python3.12/site-packages/numpy/__config__.pyi
+#26 579.5     - lib/python3.12/site-packages/numpy/__init__.cython-30.pxd
+#26 579.5     - lib/python3.12/site-packages/numpy/__init__.pxd
+#26 579.5     - lib/python3.12/site-packages/numpy/__init__.py
+#26 579.5     - ... 918 other files
+#26 579.5 
+#26 599.1  WARN PyPI package files will overwrite files installed by conda packages:
+#26 599.1   - PyPI package 'pandas' overwrites conda package 'pandas':
+#26 599.1     - lib/python3.12/site-packages/pandas/__init__.py
+#26 599.1     - lib/python3.12/site-packages/pandas/_typing.py
+#26 599.1     - lib/python3.12/site-packages/pandas/_version.py
+#26 599.1     - lib/python3.12/site-packages/pandas/_version_meson.py
+#26 599.1     - lib/python3.12/site-packages/pandas/conftest.py
+#26 599.1     - ... 1485 other files
+#26 599.1   - PyPI package 'python-dateutil' overwrites conda package 'python-dateutil':
+#26 599.1     - lib/python3.12/site-packages/dateutil/__init__.py
+#26 599.1     - lib/python3.12/site-packages/dateutil/_common.py
+#26 599.1     - lib/python3.12/site-packages/dateutil/_tzdata_impl.py
+#26 599.1     - lib/python3.12/site-packages/dateutil/_version.py
+#26 599.1     - lib/python3.12/site-packages/dateutil/easter.py
+#26 599.1     - ... 21 other files
+#26 599.1   - PyPI package 'tzdata' overwrites conda package 'python-tzdata':
+#26 599.1     - lib/python3.12/site-packages/tzdata/__init__.py
+#26 599.1     - lib/python3.12/site-packages/tzdata/zones
+#26 599.1     - lib/python3.12/site-packages/tzdata/zoneinfo/CET
+#26 599.1     - lib/python3.12/site-packages/tzdata/zoneinfo/CST6CDT
+#26 599.1     - lib/python3.12/site-packages/tzdata/zoneinfo/Cuba
+#26 599.1     - ... 628 other files
+#26 599.1 
+#26 604.7  WARN PyPI package files will overwrite files installed by conda packages:
+#26 604.7   - PyPI package 'numpy' overwrites conda package 'numpy':
+#26 604.7     - lib/python3.12/site-packages/numpy/__config__.py
+#26 604.7     - lib/python3.12/site-packages/numpy/__config__.pyi
+#26 604.7     - lib/python3.12/site-packages/numpy/__init__.cython-30.pxd
+#26 604.7     - lib/python3.12/site-packages/numpy/__init__.pxd
+#26 604.7     - lib/python3.12/site-packages/numpy/__init__.py
+#26 604.7     - ... 918 other files
+#26 604.7 
+#26 605.8  WARN PyPI package files will overwrite files installed by conda packages:
+#26 605.8   - PyPI package 'numpy' overwrites conda package 'numpy':
+#26 605.8     - lib/python3.12/site-packages/numpy/__config__.py
+#26 605.8     - lib/python3.12/site-packages/numpy/__config__.pyi
+#26 605.8     - lib/python3.12/site-packages/numpy/__init__.cython-30.pxd
+#26 605.8     - lib/python3.12/site-packages/numpy/__init__.pxd
+#26 605.8     - lib/python3.12/site-packages/numpy/__init__.py
+#26 605.8     - ... 918 other files
+#26 605.8 
+#26 606.8  WARN PyPI package files will overwrite files installed by conda packages:
+#26 606.8   - PyPI package 'python-dateutil' overwrites conda package 'python-dateutil':
+#26 606.8     - lib/python3.12/site-packages/dateutil/__init__.py
+#26 606.8     - lib/python3.12/site-packages/dateutil/_common.py
+#26 606.8     - lib/python3.12/site-packages/dateutil/_version.py
+#26 606.8     - lib/python3.12/site-packages/dateutil/easter.py
+#26 606.8     - lib/python3.12/site-packages/dateutil/relativedelta.py
+#26 606.8     - ... 13 other files
+#26 606.8 
+#26 606.9  WARN PyPI package files will overwrite files installed by conda packages:
+#26 606.9   - PyPI package 'markupsafe' overwrites conda package 'markupsafe':
+#26 606.9     - lib/python3.12/site-packages/markupsafe/__init__.py
+#26 606.9     - lib/python3.12/site-packages/markupsafe/_native.py
+#26 606.9     - lib/python3.12/site-packages/markupsafe/_speedups.c
+#26 606.9     - lib/python3.12/site-packages/markupsafe/_speedups.cpython-312-x86_64-linux-gnu.so
+#26 606.9     - lib/python3.12/site-packages/markupsafe/_speedups.pyi
+#26 606.9     - ... 6 other files
+#26 606.9   - PyPI package 'python-dateutil' overwrites conda package 'python-dateutil':
+#26 606.9     - lib/python3.12/site-packages/dateutil/__init__.py
+#26 606.9     - lib/python3.12/site-packages/dateutil/_common.py
+#26 606.9     - lib/python3.12/site-packages/dateutil/_version.py
+#26 606.9     - lib/python3.12/site-packages/dateutil/easter.py
+#26 606.9     - lib/python3.12/site-packages/dateutil/relativedelta.py
+#26 606.9     - ... 13 other files
+#26 606.9   - PyPI package 'pytz' overwrites conda package 'pytz':
+#26 606.9     - lib/python3.12/site-packages/pytz/__init__.py
+#26 606.9     - lib/python3.12/site-packages/pytz/exceptions.py
+#26 606.9     - lib/python3.12/site-packages/pytz/lazy.py
+#26 606.9     - lib/python3.12/site-packages/pytz/reference.py
+#26 606.9     - lib/python3.12/site-packages/pytz/tzfile.py
+#26 606.9     - ... 610 other files
+#26 606.9 
+#26 613.1  WARN PyPI package files will overwrite files installed by conda packages:
+#26 613.1   - PyPI package 'cffi' overwrites conda package 'cffi':
+#26 613.1     - lib/python3.12/site-packages/_cffi_backend.cpython-312-x86_64-linux-gnu.so
+#26 613.1     - lib/python3.12/site-packages/cffi/__init__.py
+#26 613.1     - lib/python3.12/site-packages/cffi/_cffi_errors.h
+#26 613.1     - lib/python3.12/site-packages/cffi/_cffi_gen_src.py
+#26 613.1     - lib/python3.12/site-packages/cffi/_cffi_include.h
+#26 613.1     - ... 26 other files
+#26 613.1   - PyPI package 'contourpy' overwrites conda package 'contourpy':
+#26 613.1     - lib/python3.12/site-packages/contourpy/__init__.py
+#26 613.1     - lib/python3.12/site-packages/contourpy/_contourpy.cpython-312-x86_64-linux-gnu.so
+#26 613.1     - lib/python3.12/site-packages/contourpy/_contourpy.pyi
+#26 613.1     - lib/python3.12/site-packages/contourpy/_version.py
+#26 613.1     - lib/python3.12/site-packages/contourpy/array.py
+#26 613.1     - ... 19 other files
+#26 613.1   - PyPI package 'filelock' overwrites conda package 'filelock':
+#26 613.1     - lib/python3.12/site-packages/filelock/__init__.py
+#26 613.1     - lib/python3.12/site-packages/filelock/asyncio.py
+#26 613.1     - lib/python3.12/site-packages/filelock/py.typed
+#26 613.1     - lib/python3.12/site-packages/filelock/version.py
+#26 613.1     - lib/python3.12/site-packages/filelock/_async_lock/__init__.py
+#26 613.1     - ... 71 other files
+#26 613.1   - PyPI package 'fonttools' overwrites conda package 'fonttools':
+#26 613.1     - lib/python3.12/site-packages/fontTools/__init__.py
+#26 613.1     - lib/python3.12/site-packages/fontTools/__main__.py
+#26 613.1     - lib/python3.12/site-packages/fontTools/afmLib.py
+#26 613.1     - lib/python3.12/site-packages/fontTools/agl.py
+#26 613.1     - lib/python3.12/site-packages/fontTools/annotations.py
+#26 613.1     - ... 369 other files
+#26 613.1   - PyPI package 'fsspec' overwrites conda package 'fsspec':
+#26 613.1     - lib/python3.12/site-packages/fsspec/__init__.py
+#26 613.1     - lib/python3.12/site-packages/fsspec/_version.py
+#26 613.1     - lib/python3.12/site-packages/fsspec/archive.py
+#26 613.1     - lib/python3.12/site-packages/fsspec/asyn.py
+#26 613.1     - lib/python3.12/site-packages/fsspec/caching.py
+#26 613.1     - ... 57 other files
+#26 613.1   - PyPI package 'kiwisolver' overwrites conda package 'kiwisolver':
+#26 613.1     - lib/python3.12/site-packages/kiwisolver/__init__.py
+#26 613.1     - lib/python3.12/site-packages/kiwisolver/_cext.cpython-312-x86_64-linux-gnu.so
+#26 613.1     - lib/python3.12/site-packages/kiwisolver/_cext.pyi
+#26 613.1     - lib/python3.12/site-packages/kiwisolver/exceptions.py
+#26 613.1     - lib/python3.12/site-packages/kiwisolver/py.typed
+#26 613.1     - ... 5 other files
+#26 613.1   - PyPI package 'markupsafe' overwrites conda package 'markupsafe':
+#26 613.1     - lib/python3.12/site-packages/markupsafe/__init__.py
+#26 613.1     - lib/python3.12/site-packages/markupsafe/_native.py
+#26 613.1     - lib/python3.12/site-packages/markupsafe/_speedups.c
+#26 613.1     - lib/python3.12/site-packages/markupsafe/_speedups.cpython-312-x86_64-linux-gnu.so
+#26 613.1     - lib/python3.12/site-packages/markupsafe/_speedups.pyi
+#26 613.1     - ... 6 other files
+#26 613.1   - PyPI package 'matplotlib' overwrites conda package 'matplotlib-base':
+#26 613.1     - lib/python3.12/site-packages/pylab.py
+#26 613.1     - lib/python3.12/site-packages/matplotlib/__init__.py
+#26 613.1     - lib/python3.12/site-packages/matplotlib/__init__.pyi
+#26 613.1     - lib/python3.12/site-packages/matplotlib/_afm.py
+#26 613.1     - lib/python3.12/site-packages/matplotlib/_animation_data.py
+#26 613.1     - ... 596 other files
+#26 613.1   - PyPI package 'msgpack' overwrites conda package 'msgpack-python':
+#26 613.1     - lib/python3.12/site-packages/msgpack/__init__.py
+#26 613.1     - lib/python3.12/site-packages/msgpack/_cmsgpack.cpython-312-x86_64-linux-gnu.so
+#26 613.1     - lib/python3.12/site-packages/msgpack/exceptions.py
+#26 613.1     - lib/python3.12/site-packages/msgpack/ext.py
+#26 613.1     - lib/python3.12/site-packages/msgpack/fallback.py
+#26 613.1     - ... 5 other files
+#26 613.1   - PyPI package 'networkx' overwrites conda package 'networkx':
+#26 613.1     - lib/python3.12/site-packages/networkx/__init__.py
+#26 613.1     - lib/python3.12/site-packages/networkx/conftest.py
+#26 613.1     - lib/python3.12/site-packages/networkx/convert.py
+#26 613.1     - lib/python3.12/site-packages/networkx/convert_matrix.py
+#26 613.1     - lib/python3.12/site-packages/networkx/exception.py
+#26 613.1     - ... 599 other files
+#26 613.1   - PyPI package 'pillow' overwrites conda package 'pillow':
+#26 613.1     - lib/python3.12/site-packages/PIL/AvifImagePlugin.py
+#26 613.1     - lib/python3.12/site-packages/PIL/BdfFontFile.py
+#26 613.1     - lib/python3.12/site-packages/PIL/BlpImagePlugin.py
+#26 613.1     - lib/python3.12/site-packages/PIL/BmpImagePlugin.py
+#26 613.1     - lib/python3.12/site-packages/PIL/BufrStubImagePlugin.py
+#26 613.1     - ... 113 other files
+#26 613.1   - PyPI package 'pybind11' overwrites conda package 'pybind11':
+#26 613.1     - lib/python3.12/site-packages/pybind11/__init__.py
+#26 613.1     - lib/python3.12/site-packages/pybind11/__main__.py
+#26 613.1     - lib/python3.12/site-packages/pybind11/_version.py
+#26 613.1     - lib/python3.12/site-packages/pybind11/commands.py
+#26 613.1     - lib/python3.12/site-packages/pybind11/include/pybind11/attr.h
+#26 613.1     - ... 66 other files
+#26 613.1   - PyPI package 'pycparser' overwrites conda package 'pycparser':
+#26 613.1     - lib/python3.12/site-packages/pycparser/__init__.py
+#26 613.1     - lib/python3.12/site-packages/pycparser/_ast_gen.py
+#26 613.1     - lib/python3.12/site-packages/pycparser/_c_ast.cfg
+#26 613.1     - lib/python3.12/site-packages/pycparser/ast_transforms.py
+#26 613.1     - lib/python3.12/site-packages/pycparser/c_ast.py
+#26 613.1     - ... 8 other files
+#26 613.1   - PyPI package 'pyparsing' overwrites conda package 'pyparsing':
+#26 613.1     - lib/python3.12/site-packages/pyparsing/__init__.py
+#26 613.1     - lib/python3.12/site-packages/pyparsing/actions.py
+#26 613.1     - lib/python3.12/site-packages/pyparsing/common.py
+#26 613.1     - lib/python3.12/site-packages/pyparsing/core.py
+#26 613.1     - lib/python3.12/site-packages/pyparsing/exceptions.py
+#26 613.1     - ... 18 other files
+#26 613.1   - PyPI package 'python-dateutil' overwrites conda package 'python-dateutil':
+#26 613.1     - lib/python3.12/site-packages/dateutil/__init__.py
+#26 613.1     - lib/python3.12/site-packages/dateutil/_common.py
+#26 613.1     - lib/python3.12/site-packages/dateutil/_version.py
+#26 613.1     - lib/python3.12/site-packages/dateutil/easter.py
+#26 613.1     - lib/python3.12/site-packages/dateutil/relativedelta.py
+#26 613.1     - ... 13 other files
+#26 613.1   - PyPI package 'pytz' overwrites conda package 'pytz':
+#26 613.1     - lib/python3.12/site-packages/pytz/__init__.py
+#26 613.1     - lib/python3.12/site-packages/pytz/exceptions.py
+#26 613.1     - lib/python3.12/site-packages/pytz/lazy.py
+#26 613.1     - lib/python3.12/site-packages/pytz/reference.py
+#26 613.1     - lib/python3.12/site-packages/pytz/tzfile.py
+#26 613.1     - ... 610 other files
+#26 613.1   - PyPI package 'scipy' overwrites conda package 'scipy':
+#26 613.1     - lib/python3.12/site-packages/scipy/__config__.py
+#26 613.1     - lib/python3.12/site-packages/scipy/__init__.py
+#26 613.1     - lib/python3.12/site-packages/scipy/_cyutility.cpython-312-x86_64-linux-gnu.so
+#26 613.1     - lib/python3.12/site-packages/scipy/_distributor_init.py
+#26 613.1     - lib/python3.12/site-packages/scipy/conftest.py
+#26 613.1     - ... 733 other files
+#26 613.1   - PyPI package 'tornado' overwrites conda package 'tornado':
+#26 613.1     - lib/python3.12/site-packages/tornado/__init__.py
+#26 613.1     - lib/python3.12/site-packages/tornado/__init__.pyi
+#26 613.1     - lib/python3.12/site-packages/tornado/_locale_data.py
+#26 613.1     - lib/python3.12/site-packages/tornado/auth.py
+#26 613.1     - lib/python3.12/site-packages/tornado/autoreload.py
+#26 613.1     - ... 96 other files
+#26 613.1   - PyPI package 'wrapt' overwrites conda package 'wrapt':
+#26 613.1     - lib/python3.12/site-packages/wrapt/__init__.py
+#26 613.1     - lib/python3.12/site-packages/wrapt/__wrapt__.py
+#26 613.1     - lib/python3.12/site-packages/wrapt/_wrappers.c
+#26 613.1     - lib/python3.12/site-packages/wrapt/_wrappers.cpython-312-x86_64-linux-gnu.so
+#26 613.1     - lib/python3.12/site-packages/wrapt/arguments.py
+#26 613.1     - ... 17 other files
+#26 613.1 
+#26 619.7 ✔ The following environments have been installed: default, cellxgene, sctriangulate, sopa, delnx, pyucell, scarf, mowgli, pcdl.
+#26 638.0 Removed 11.4 GiB
+#26 DONE 641.4s
+
+#22 [gpubase 16/16] RUN . /opt/venv/bin/activate &&     pip install --no-cache-dir     "scanpy>=1.12"     "anndata>=0.10"     scipy pandas numpy matplotlib seaborn     h5py tables zarr pyarrow scrublet     adjustText joblib pydot python-igraph     leidenalg louvain umap-learn phate     "scvi-tools>=1.2.0"     cellbender cell2location     muon flowio FlowKit     PyCytoData PhenoGraph     harmonypy bbknn scirpy pertpy cellrank liana     snapatac2 ktplotspy cellphonedb     scvelo squidpy gseapy decoupler     rpy2 anndata2ri     pydeseq2 pybiomart diffxpy     statsmodels statannotations pingouin     pynndescent scikit-network scikit-learn     scikit-misc scikit-survival     google-generativeai python-dotenv     ipykernel ipywidgets jupyterlab     nbformat nbconvert
+#22 CACHED
+
+#27 [final 1/4] COPY --from=pixi /opt/scverse/.pixi /opt/scverse/.pixi
+#27 DONE 56.4s
+
+#28 [final 2/4] COPY --from=pixi /opt/scverse/pixi.toml /opt/scverse/pixi.toml
+#28 DONE 0.1s
+
+#29 [final 3/4] WORKDIR /home/rstudio
+#29 DONE 0.1s
+
+#30 [final 4/4] RUN rm -rf /tmp/* /var/tmp/* /root/.cache/pip /root/.cache/uv /root/.local/share/uv /root/.cache/rattler /var/lib/apt/lists/*
+#30 DONE 0.5s
+
+#31 exporting to image
+#31 exporting layers
+#31 exporting layers 109.2s done
+#31 writing image sha256:89838ebc1090f92c400ffbec9d93ec2985ec36a199356b1bb9f69853747d658a done
+#31 naming to docker.io/library/rbio_r46:gpu done
+#31 DONE 109.2s
+
+ [33m2 warnings found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "GITHUB_TOKEN") (line 34)
+ - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ARG "GITHUB_TOKEN") (line 23)
+
+[2026-11-25 06:26:48] Stage 3b: rbio_r46:gpu 构建成功
+
+[2026-11-25 06:26:48] 开始构建 Stage 4: 最终镜像
+日志文件: /home/bio/software/Rbio/R46/.test/logs/docker_build/Rbio_final_20261125_061154.log
+构建参数: --build-arg mirror=china --build-arg CRAN_URL=https://mirrors.tuna.tsinghua.edu.cn/CRAN --build-arg BIOC_URL=https://mirrors.westlake.edu.cn/bioconductor --build-arg APT_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ubuntu --build-arg PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple --build-arg PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn --build-arg GITHUB_TOKEN=***REMOVED*** --build-arg http_proxy=http://10.20.13.163:7890 --build-arg https_proxy=http://10.20.13.163:7890 --build-arg github_proxy=http://10.20.13.163:7890
+
+构建 rbio_r46:gpu-final (基于 rbio_r46:gpu)...
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Rbio_final.dockerfile
+#1 transferring dockerfile: 3.93kB done
+#1 WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "JUPYTER_TOKEN") (line 22)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/rbio_r46:gpu
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 ...
+
+#5 [ 1/12] FROM docker.io/library/rbio_r46:gpu
+#5 DONE 0.3s
+
+#4 [internal] load build context
+#4 transferring context: 56.81MB 0.4s done
+#4 DONE 0.4s
+
+#6 [ 2/12] RUN /opt/venv/bin/pip install --no-cache-dir     jupyterlab==4.3.5     "notebook<7.0.0"     ipykernel     ipywidgets     jupyter-client
+#6 3.131 Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple, https://pypi.nvidia.com
+#6 5.217 Collecting jupyterlab==4.3.5
+#6 5.266   Downloading jupyterlab-4.3.5-py3-none-any.whl (11.7 MB)
+#6 6.589      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.7/11.7 MB 9.1 MB/s  0:00:01
+#6 8.021 Collecting notebook<7.0.0
+#6 8.068   Downloading notebook-6.5.7-py3-none-any.whl (529 kB)
+#6 8.116      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 529.8/529.8 kB 15.1 MB/s  0:00:00
+#6 8.123 Requirement already satisfied: ipykernel in /opt/venv/lib/python3.12/site-packages (7.4.0)
+#6 8.123 Requirement already satisfied: ipywidgets in /opt/venv/lib/python3.12/site-packages (8.1.9)
+#6 8.123 Requirement already satisfied: jupyter-client in /opt/venv/lib/python3.12/site-packages (8.10.0)
+#6 8.124 Requirement already satisfied: async-lru>=1.0.0 in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (2.4.0)
+#6 8.125 Requirement already satisfied: httpx>=0.25.0 in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (0.28.1)
+#6 8.125 Requirement already satisfied: jinja2>=3.0.3 in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (3.1.6)
+#6 8.126 Requirement already satisfied: jupyter-core in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (5.9.1)
+#6 8.126 Requirement already satisfied: jupyter-lsp>=2.0.0 in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (2.3.1)
+#6 8.127 Requirement already satisfied: jupyter-server<3,>=2.4.0 in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (2.21.1)
+#6 8.127 Requirement already satisfied: jupyterlab-server<3,>=2.27.1 in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (2.28.1)
+#6 8.128 Requirement already satisfied: notebook-shim>=0.2 in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (0.2.4)
+#6 8.128 Requirement already satisfied: packaging in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (26.4)
+#6 8.129 Requirement already satisfied: setuptools>=40.8.0 in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (81.0.0)
+#6 8.129 Requirement already satisfied: tornado>=6.2.0 in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (6.6.1)
+#6 8.130 Requirement already satisfied: traitlets in /opt/venv/lib/python3.12/site-packages (from jupyterlab==4.3.5) (5.16.1)
+#6 8.131 Requirement already satisfied: pyzmq>=17 in /opt/venv/lib/python3.12/site-packages (from notebook<7.0.0) (27.3.0)
+#6 8.131 Requirement already satisfied: argon2-cffi in /opt/venv/lib/python3.12/site-packages (from notebook<7.0.0) (25.1.0)
+#6 9.477 Collecting jupyter-client
+#6 9.522   Downloading jupyter_client-7.4.9-py3-none-any.whl (133 kB)
+#6 10.86 Collecting ipython-genutils (from notebook<7.0.0)
+#6 10.91   Downloading ipython_genutils-0.2.0-py2.py3-none-any.whl (26 kB)
+#6 10.91 Requirement already satisfied: nbformat in /opt/venv/lib/python3.12/site-packages (from notebook<7.0.0) (5.11.1)
+#6 10.91 Requirement already satisfied: nbconvert>=5 in /opt/venv/lib/python3.12/site-packages (from notebook<7.0.0) (7.17.2)
+#6 12.08 Collecting nest-asyncio>=1.5 (from notebook<7.0.0)
+#6 12.12   Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+#6 12.12 Requirement already satisfied: Send2Trash>=1.8.0 in /opt/venv/lib/python3.12/site-packages (from notebook<7.0.0) (2.2.0)
+#6 12.12 Requirement already satisfied: terminado>=0.8.3 in /opt/venv/lib/python3.12/site-packages (from notebook<7.0.0) (0.18.1)
+#6 12.12 Requirement already satisfied: prometheus-client in /opt/venv/lib/python3.12/site-packages (from notebook<7.0.0) (0.26.0)
+#6 13.47 Collecting nbclassic>=0.4.7 (from notebook<7.0.0)
+#6 13.52   Downloading nbclassic-1.3.3-py3-none-any.whl (11.5 MB)
+#6 14.72      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 9.5 MB/s  0:00:01
+#6 16.10 Collecting entrypoints (from jupyter-client)
+#6 16.15   Downloading entrypoints-0.4.2-py3-none-any.whl (5.3 kB)
+#6 16.15 Requirement already satisfied: python-dateutil>=2.8.2 in /opt/venv/lib/python3.12/site-packages (from jupyter-client) (2.9.0.post0)
+#6 16.15 Requirement already satisfied: anyio>=3.1.0 in /opt/venv/lib/python3.12/site-packages (from jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (4.16.0)
+#6 16.16 Requirement already satisfied: jupyter-events>=0.11.0 in /opt/venv/lib/python3.12/site-packages (from jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (0.12.1)
+#6 16.16 Requirement already satisfied: jupyter-server-terminals>=0.4.4 in /opt/venv/lib/python3.12/site-packages (from jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (0.5.4)
+#6 16.16 Requirement already satisfied: websocket-client>=1.7 in /opt/venv/lib/python3.12/site-packages (from jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (1.9.2)
+#6 16.17 Requirement already satisfied: babel>=2.10 in /opt/venv/lib/python3.12/site-packages (from jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (2.19.0)
+#6 16.17 Requirement already satisfied: json5>=0.9.0 in /opt/venv/lib/python3.12/site-packages (from jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (0.17.3)
+#6 16.17 Requirement already satisfied: jsonschema>=4.18.0 in /opt/venv/lib/python3.12/site-packages (from jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (4.26.0)
+#6 16.17 Requirement already satisfied: requests>=2.31 in /opt/venv/lib/python3.12/site-packages (from jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (2.34.2)
+#6 16.17 Requirement already satisfied: comm>=0.1.1 in /opt/venv/lib/python3.12/site-packages (from ipykernel) (0.2.3)
+#6 16.17 Requirement already satisfied: debugpy>=1.6.5 in /opt/venv/lib/python3.12/site-packages (from ipykernel) (1.8.22)
+#6 16.17 Requirement already satisfied: ipython>=7.23.1 in /opt/venv/lib/python3.12/site-packages (from ipykernel) (9.19.1)
+#6 17.53 Collecting ipykernel
+#6 17.58   Downloading ipykernel-7.3.0-py3-none-any.whl (120 kB)
+#6 17.60 INFO: pip is looking at multiple versions of ipykernel to determine which version is compatible with other requirements. This could take a while.
+#6 17.65   Downloading ipykernel-7.2.0-py3-none-any.whl (118 kB)
+#6 17.71   Downloading ipykernel-7.1.0-py3-none-any.whl (117 kB)
+#6 17.77   Downloading ipykernel-7.0.1-py3-none-any.whl (118 kB)
+#6 17.84   Downloading ipykernel-7.0.0-py3-none-any.whl (118 kB)
+#6 17.90   Downloading ipykernel-6.31.0-py3-none-any.whl (117 kB)
+#6 17.97   Downloading ipykernel-6.30.1-py3-none-any.whl (117 kB)
+#6 17.98 INFO: pip is still looking at multiple versions of ipykernel to determine which version is compatible with other requirements. This could take a while.
+#6 18.03   Downloading ipykernel-6.30.0-py3-none-any.whl (117 kB)
+#6 18.10   Downloading ipykernel-6.29.5-py3-none-any.whl (117 kB)
+#6 18.12 Requirement already satisfied: matplotlib-inline>=0.1 in /opt/venv/lib/python3.12/site-packages (from ipykernel) (0.2.2)
+#6 18.12 Requirement already satisfied: psutil in /opt/venv/lib/python3.12/site-packages (from ipykernel) (7.2.2)
+#6 18.12 Requirement already satisfied: widgetsnbextension~=4.0.16 in /opt/venv/lib/python3.12/site-packages (from ipywidgets) (4.0.16)
+#6 18.13 Requirement already satisfied: jupyterlab_widgets~=3.0.17 in /opt/venv/lib/python3.12/site-packages (from ipywidgets) (3.0.17)
+#6 18.13 Requirement already satisfied: idna>=2.8 in /opt/venv/lib/python3.12/site-packages (from anyio>=3.1.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (3.20)
+#6 18.14 Requirement already satisfied: typing_extensions>=4.16.0 in /opt/venv/lib/python3.12/site-packages (from anyio>=3.1.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (4.16.0)
+#6 18.14 Requirement already satisfied: argon2-cffi-bindings in /opt/venv/lib/python3.12/site-packages (from argon2-cffi->notebook<7.0.0) (26.2.0)
+#6 18.15 Requirement already satisfied: certifi in /opt/venv/lib/python3.12/site-packages (from httpx>=0.25.0->jupyterlab==4.3.5) (2026.11.20)
+#6 18.15 Requirement already satisfied: httpcore==1.* in /opt/venv/lib/python3.12/site-packages (from httpx>=0.25.0->jupyterlab==4.3.5) (1.0.9)
+#6 18.15 Requirement already satisfied: h11>=0.16 in /opt/venv/lib/python3.12/site-packages (from httpcore==1.*->httpx>=0.25.0->jupyterlab==4.3.5) (0.16.0)
+#6 18.16 Requirement already satisfied: ipython-pygments-lexers>=1.0.0 in /opt/venv/lib/python3.12/site-packages (from ipython>=7.23.1->ipykernel) (1.1.1)
+#6 18.16 Requirement already satisfied: jedi>=0.18.2 in /opt/venv/lib/python3.12/site-packages (from ipython>=7.23.1->ipykernel) (0.20.1)
+#6 18.16 Requirement already satisfied: pexpect>4.6 in /opt/venv/lib/python3.12/site-packages (from ipython>=7.23.1->ipykernel) (4.9.0)
+#6 18.16 Requirement already satisfied: prompt_toolkit<3.1.0,>=3.0.41 in /opt/venv/lib/python3.12/site-packages (from ipython>=7.23.1->ipykernel) (3.0.53)
+#6 18.16 Requirement already satisfied: pygments>=2.14.0 in /opt/venv/lib/python3.12/site-packages (from ipython>=7.23.1->ipykernel) (2.21.0)
+#6 18.16 Requirement already satisfied: stack_data>=0.6.0 in /opt/venv/lib/python3.12/site-packages (from ipython>=7.23.1->ipykernel) (0.6.3)
+#6 18.17 Requirement already satisfied: wcwidth>=0.1.4 in /opt/venv/lib/python3.12/site-packages (from prompt_toolkit<3.1.0,>=3.0.41->ipython>=7.23.1->ipykernel) (0.9.5)
+#6 18.18 Requirement already satisfied: parso<0.9.0,>=0.8.7 in /opt/venv/lib/python3.12/site-packages (from jedi>=0.18.2->ipython>=7.23.1->ipykernel) (0.8.7)
+#6 18.19 Requirement already satisfied: MarkupSafe>=2.0 in /opt/venv/lib/python3.12/site-packages (from jinja2>=3.0.3->jupyterlab==4.3.5) (3.0.4)
+#6 18.19 Requirement already satisfied: attrs>=22.2.0 in /opt/venv/lib/python3.12/site-packages (from jsonschema>=4.18.0->jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (26.1.0)
+#6 18.20 Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /opt/venv/lib/python3.12/site-packages (from jsonschema>=4.18.0->jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (2025.9.1)
+#6 18.20 Requirement already satisfied: referencing>=0.28.4 in /opt/venv/lib/python3.12/site-packages (from jsonschema>=4.18.0->jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (0.37.0)
+#6 18.20 Requirement already satisfied: rpds-py>=0.25.0 in /opt/venv/lib/python3.12/site-packages (from jsonschema>=4.18.0->jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (2026.9.1)
+#6 18.20 Requirement already satisfied: platformdirs>=2.5 in /opt/venv/lib/python3.12/site-packages (from jupyter-core->jupyterlab==4.3.5) (4.14.8)
+#6 18.21 Requirement already satisfied: python-json-logger>=2.0.4 in /opt/venv/lib/python3.12/site-packages (from jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (4.2.0)
+#6 18.21 Requirement already satisfied: pyyaml>=5.3 in /opt/venv/lib/python3.12/site-packages (from jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (6.0.4)
+#6 18.21 Requirement already satisfied: rfc3339-validator in /opt/venv/lib/python3.12/site-packages (from jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (0.1.4)
+#6 18.21 Requirement already satisfied: rfc3986-validator>=0.1.1 in /opt/venv/lib/python3.12/site-packages (from jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (0.1.1)
+#6 18.21 Requirement already satisfied: fqdn in /opt/venv/lib/python3.12/site-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (1.6.0)
+#6 18.22 Requirement already satisfied: isoduration in /opt/venv/lib/python3.12/site-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (20.11.0)
+#6 18.22 Requirement already satisfied: jsonpointer>1.13 in /opt/venv/lib/python3.12/site-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (3.12)
+#6 18.22 Requirement already satisfied: rfc3987-syntax>=1.1.0 in /opt/venv/lib/python3.12/site-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (1.1.0)
+#6 18.22 Requirement already satisfied: uri-template in /opt/venv/lib/python3.12/site-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (1.3.0)
+#6 18.22 Requirement already satisfied: webcolors>=24.6.0 in /opt/venv/lib/python3.12/site-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (25.10.0)
+#6 18.24 Requirement already satisfied: beautifulsoup4 in /opt/venv/lib/python3.12/site-packages (from nbconvert>=5->notebook<7.0.0) (4.15.0)
+#6 18.24 Requirement already satisfied: bleach!=5.0.0 in /opt/venv/lib/python3.12/site-packages (from bleach[css]!=5.0.0->nbconvert>=5->notebook<7.0.0) (6.4.0)
+#6 18.24 Requirement already satisfied: defusedxml in /opt/venv/lib/python3.12/site-packages (from nbconvert>=5->notebook<7.0.0) (0.7.1)
+#6 18.24 Requirement already satisfied: jupyterlab-pygments in /opt/venv/lib/python3.12/site-packages (from nbconvert>=5->notebook<7.0.0) (0.3.0)
+#6 18.24 Requirement already satisfied: mistune<4,>=2.0.3 in /opt/venv/lib/python3.12/site-packages (from nbconvert>=5->notebook<7.0.0) (3.4.0)
+#6 18.24 Requirement already satisfied: nbclient>=0.5.0 in /opt/venv/lib/python3.12/site-packages (from nbconvert>=5->notebook<7.0.0) (0.11.0)
+#6 18.25 Requirement already satisfied: pandocfilters>=1.4.1 in /opt/venv/lib/python3.12/site-packages (from nbconvert>=5->notebook<7.0.0) (1.5.1)
+#6 18.26 Requirement already satisfied: webencodings in /opt/venv/lib/python3.12/site-packages (from bleach!=5.0.0->bleach[css]!=5.0.0->nbconvert>=5->notebook<7.0.0) (0.6.1)
+#6 18.26 Requirement already satisfied: tinycss2>=1.1.0 in /opt/venv/lib/python3.12/site-packages (from bleach[css]!=5.0.0->nbconvert>=5->notebook<7.0.0) (1.5.1)
+#6 18.27 Requirement already satisfied: fastjsonschema>=2.15 in /opt/venv/lib/python3.12/site-packages (from nbformat->notebook<7.0.0) (2.22.3)
+#6 18.29 Requirement already satisfied: ptyprocess>=0.5 in /opt/venv/lib/python3.12/site-packages (from pexpect>4.6->ipython>=7.23.1->ipykernel) (0.7.0)
+#6 18.31 Requirement already satisfied: six>=1.5 in /opt/venv/lib/python3.12/site-packages (from python-dateutil>=2.8.2->jupyter-client) (1.17.0)
+#6 18.32 Requirement already satisfied: charset_normalizer<4,>=2 in /opt/venv/lib/python3.12/site-packages (from requests>=2.31->jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (3.5.3)
+#6 18.32 Requirement already satisfied: urllib3<3,>=1.26 in /opt/venv/lib/python3.12/site-packages (from requests>=2.31->jupyterlab-server<3,>=2.27.1->jupyterlab==4.3.5) (2.8.0)
+#6 18.33 Requirement already satisfied: lark>=1.2.2 in /opt/venv/lib/python3.12/site-packages (from rfc3987-syntax>=1.1.0->jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (1.3.1)
+#6 18.35 Requirement already satisfied: executing>=1.2.0 in /opt/venv/lib/python3.12/site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykernel) (2.3.0)
+#6 18.35 Requirement already satisfied: asttokens>=2.1.0 in /opt/venv/lib/python3.12/site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykernel) (3.0.2)
+#6 18.35 Requirement already satisfied: pure-eval in /opt/venv/lib/python3.12/site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykernel) (0.2.4)
+#6 18.37 Requirement already satisfied: cffi>=1.0.1 in /opt/venv/lib/python3.12/site-packages (from argon2-cffi-bindings->argon2-cffi->notebook<7.0.0) (2.1.1)
+#6 18.38 Requirement already satisfied: pycparser in /opt/venv/lib/python3.12/site-packages (from cffi>=1.0.1->argon2-cffi-bindings->argon2-cffi->notebook<7.0.0) (3.12)
+#6 18.38 Requirement already satisfied: soupsieve>=1.6.1 in /opt/venv/lib/python3.12/site-packages (from beautifulsoup4->nbconvert>=5->notebook<7.0.0) (4.1.3)
+#6 18.39 Requirement already satisfied: arrow>=0.15.0 in /opt/venv/lib/python3.12/site-packages (from isoduration->jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (1.4.0)
+#6 18.39 Requirement already satisfied: tzdata in /opt/venv/lib/python3.12/site-packages (from arrow>=0.15.0->isoduration->jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab==4.3.5) (2026.6)
+#6 19.12 Installing collected packages: ipython-genutils, nest-asyncio, entrypoints, jupyter-client, ipykernel, nbclassic, jupyterlab, notebook
+#6 19.17   Attempting uninstall: jupyter-client
+#6 19.18     Found existing installation: jupyter_client 8.10.0
+#6 19.19     Uninstalling jupyter_client-8.10.0:
+#6 19.23       Successfully uninstalled jupyter_client-8.10.0
+#6 19.36   Attempting uninstall: ipykernel
+#6 19.38     Found existing installation: ipykernel 7.4.0
+#6 19.39     Uninstalling ipykernel-7.4.0:
+#6 20.62       Successfully uninstalled ipykernel-7.4.0
+#6 21.36   Attempting uninstall: jupyterlab
+#6 21.38     Found existing installation: jupyterlab 4.6.6
+#6 21.42     Uninstalling jupyterlab-4.6.6:
+#6 22.67       Successfully uninstalled jupyterlab-4.6.6
+#6 23.55 
+#6 23.58 Successfully installed entrypoints-0.4.2 ipykernel-6.29.5 ipython-genutils-0.2.0 jupyter-client-7.4.9 jupyterlab-4.3.5 nbclassic-1.3.3 nest-asyncio-1.6.0 notebook-6.5.7
+#6 DONE 24.9s
+
+#7 [ 3/12] RUN echo "PATH=/opt/venv/bin:/opt/venv/bin:/usr/local/cuda/bin:/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/texlive/bin/linux" >> /usr/local/lib/R/etc/Renviron.site &&     Rscript -e "install.packages('IRkernel', repos = Sys.getenv('CRAN_URL'))" &&     Rscript -e "IRkernel::installspec(user = FALSE)" &&     rm -rf /root/.cache/R /tmp/*
+#7 0.701 Installing package into ‘/usr/local/lib/R/site-library’
+#7 0.701 (as ‘lib’ is unspecified)
+#7 2.028 also installing the dependencies ‘repr’, ‘IRdisplay’, ‘pbdZMQ’
+#7 2.028 
+#7 2.033 trying URL 'https://mirrors.tuna.tsinghua.edu.cn/CRAN/src/contrib/repr_1.1.7.tar.gz'
+#7 2.033 trying URL 'https://mirrors.tuna.tsinghua.edu.cn/CRAN/src/contrib/IRdisplay_1.1.tar.gz'
+#7 2.033 trying URL 'https://mirrors.tuna.tsinghua.edu.cn/CRAN/src/contrib/pbdZMQ_0.3-14.tar.gz'
+#7 2.033 trying URL 'https://mirrors.tuna.tsinghua.edu.cn/CRAN/src/contrib/IRkernel_1.3.2.tar.gz'
+#7 2.724 * installing *source* package ‘repr’ ...
+#7 2.724 ** this is package ‘repr’ version ‘1.1.7’
+#7 2.728 ** package ‘repr’ successfully unpacked and MD5 sums checked
+#7 2.728 ** using staged installation
+#7 2.753 ** R
+#7 2.765 ** byte-compile and prepare package for lazy loading
+#7 3.827 ** help
+#7 3.882 *** installing help indices
+#7 3.914 ** building package indices
+#7 4.183 ** testing if installed package can be loaded from temporary location
+#7 4.659 ** testing if installed package can be loaded from final location
+#7 5.148 ** testing if installed package keeps a record of temporary installation path
+#7 5.150 * DONE (repr)
+#7 5.731 * installing *source* package ‘pbdZMQ’ ...
+#7 5.731 ** this is package ‘pbdZMQ’ version ‘0.3-14’
+#7 5.752 ** package ‘pbdZMQ’ successfully unpacked and MD5 sums checked
+#7 5.752 ** using staged installation
+#7 6.137 checking for pkg-config... /usr/bin/pkg-config
+#7 6.138 checking pkg-config is at least version 0.25... yes
+#7 6.141 checking for zmq... yes
+#7 6.150 checking for zmq_4_1_6... checking for zmq... yes
+#7 6.162  
+#7 6.162 ****************** Results of pbdZMQ package configure *****************
+#7 6.162  
+#7 6.162 >> GET_PKG_CONFIG = yes
+#7 6.162 >> GET_SYSTEM_ZMQ = yes
+#7 6.162 >> GET_SYSTEM_ZMQ_430 = yes
+#7 6.162 >> PKG_CONFIG = /usr/bin/pkg-config
+#7 6.162 >> SYSTEM_ZMQ_INCLUDEDIR = /usr/include
+#7 6.162 >> SYSTEM_ZMQ_LIBDIR = /usr/lib/x86_64-linux-gnu
+#7 6.162 >> ENABLE_INTERNAL_ZMQ = no
+#7 6.162 >> INTERNAL_ZMQ_INCLUDEDIR = ./zmqsrc/include
+#7 6.162 >> INTERNAL_ZMQ_LIBDIR = ./
+#7 6.162 >> EXTERNAL_ZMQ_INCLUDE = 
+#7 6.162 >> EXTERNAL_ZMQ_LDFLAGS = 
+#7 6.162 >> ZMQ_INCLUDE = -I/usr/include
+#7 6.162 >> ZMQ_LDFLAGS = -L/usr/lib/x86_64-linux-gnu -lzmq
+#7 6.162 >> EXT_LIBS = 
+#7 6.162 >> ZMQ_POLLER = select
+#7 6.162  
+#7 6.162 ************************************************************************
+#7 6.162  
+#7 6.181 configure: creating ./config.status
+#7 6.272 config.status: creating src/Makevars
+#7 6.315 configure: creating ./config.status
+#7 6.419 config.status: creating src/Makevars
+#7 6.443 config.status: creating src/build_zmq
+#7 6.490 configure: creating ./config.status
+#7 6.604 config.status: creating src/Makevars
+#7 6.627 config.status: creating src/build_zmq
+#7 6.648 config.status: creating R/zzz.r
+#7 6.709 ** libs
+#7 6.724 using C compiler: ‘gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0’
+#7 6.727 using C++ compiler: ‘g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0’
+#7 6.730 gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2  -c R_zmq_context.c -o R_zmq_context.o
+#7 6.804 gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2  -c R_zmq_socket.c -o R_zmq_socket.o
+#7 6.905 gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2  -c R_zmq_sendrecv.c -o R_zmq_sendrecv.o
+#7 7.010 gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2  -c R_zmq_utility.c -o R_zmq_utility.o
+#7 7.089 gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2  -c R_zmq_message.c -o R_zmq_message.o
+#7 7.193 gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2  -c R_zmq_transfer.c -o R_zmq_transfer.o
+#7 7.348 gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2  -c shellexec_wcc.c -o shellexec_wcc.o
+#7 7.458 gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2  -c R_zmq_poll.c -o R_zmq_poll.o
+#7 7.600 g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2   -c R_cxx_dummy.cc -o R_cxx_dummy.o
+#7 7.968 gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -I/usr/include  -I/usr/local/include   -I/usr/include -fpic  -g -O2  -c zzz.c -o zzz.o
+#7 8.067 g++ -std=gnu++20 -shared -L/usr/local/lib/R/lib -L/usr/local/lib -o pbdZMQ.so R_zmq_context.o R_zmq_socket.o R_zmq_sendrecv.o R_zmq_utility.o R_zmq_message.o R_zmq_transfer.o shellexec_wcc.o R_zmq_poll.o R_cxx_dummy.o zzz.o -L/usr/lib/x86_64-linux-gnu -lzmq -L/usr/local/lib/R/lib -lR
+#7 8.180 installing via 'install.libs.R' to /usr/local/lib/R/site-library/00LOCK-pbdZMQ/00new/pbdZMQ
+#7 8.188 ** R
+#7 8.204 ** demo
+#7 8.208 ** inst
+#7 8.215 ** byte-compile and prepare package for lazy loading
+#7 9.832 ** help
+#7 9.984 *** installing help indices
+#7 10.08 ** building package indices
+#7 10.56 ** installing vignettes
+#7 10.72 ** testing if installed package can be loaded from temporary location
+#7 11.14 ** checking absolute paths in shared objects and dynamic libraries
+#7 11.16 ** testing if installed package can be loaded from final location
+#7 11.61 ** testing if installed package keeps a record of temporary installation path
+#7 11.62 * DONE (pbdZMQ)
+#7 12.08 * installing *source* package ‘IRdisplay’ ...
+#7 12.08 ** this is package ‘IRdisplay’ version ‘1.1’
+#7 12.08 ** package ‘IRdisplay’ successfully unpacked and MD5 sums checked
+#7 12.08 ** using staged installation
+#7 12.11 ** R
+#7 12.11 ** byte-compile and prepare package for lazy loading
+#7 12.88 ** help
+#7 12.91 *** installing help indices
+#7 12.93 ** building package indices
+#7 13.24 ** testing if installed package can be loaded from temporary location
+#7 13.89 ** testing if installed package can be loaded from final location
+#7 14.64 ** testing if installed package keeps a record of temporary installation path
+#7 14.64 * DONE (IRdisplay)
+#7 15.02 * installing *source* package ‘IRkernel’ ...
+#7 15.02 ** this is package ‘IRkernel’ version ‘1.3.2’
+#7 15.02 ** package ‘IRkernel’ successfully unpacked and MD5 sums checked
+#7 15.02 ** using staged installation
+#7 15.05 ** R
+#7 15.06 ** inst
+#7 15.06 ** byte-compile and prepare package for lazy loading
+#7 17.50 ** help
+#7 17.53 *** installing help indices
+#7 17.55 ** building package indices
+#7 17.90 ** testing if installed package can be loaded from temporary location
+#7 18.61 ** testing if installed package can be loaded from final location
+#7 19.22 ** testing if installed package keeps a record of temporary installation path
+#7 19.22 * DONE (IRkernel)
+#7 19.24 
+#7 19.24 The downloaded source packages are in
+#7 19.24 	‘/tmp/RtmpLK5JGX/downloaded_packages’
+#7 DONE 20.4s
+
+#8 [ 4/12] RUN mkdir -p /home/rstudio/.jupyter     && printf '%s\n'     "c.ServerApp.ip = '0.0.0.0'"     "c.ServerApp.port = 8888"     "c.ServerApp.open_browser = False"     "c.ServerApp.allow_root = True"     "c.ServerApp.root_dir = '/data'" > /home/rstudio/.jupyter/jupyter_server_config.py     && chown -R rstudio:rstudio /home/rstudio/.jupyter
+#8 DONE 0.3s
+
+#9 [ 5/12] RUN Rscript -e "options(repos = c(CRAN = Sys.getenv('CRAN_URL'))); install.packages(c('shinydashboard', 'shinythemes', 'shinyjs', 'shinyWidgets'), Ncpus = 4)"     && rm -rf /root/.cache/R /tmp/*
+#9 0.555 Installing packages into ‘/usr/local/lib/R/site-library’
+#9 0.555 (as ‘lib’ is unspecified)
+#9 1.733 trying URL 'https://mirrors.tuna.tsinghua.edu.cn/CRAN/src/contrib/shinydashboard_0.7.3.tar.gz'
+#9 1.733 trying URL 'https://mirrors.tuna.tsinghua.edu.cn/CRAN/src/contrib/shinythemes_1.2.0.tar.gz'
+#9 1.733 trying URL 'https://mirrors.tuna.tsinghua.edu.cn/CRAN/src/contrib/shinyjs_2.1.1.tar.gz'
+#9 1.733 trying URL 'https://mirrors.tuna.tsinghua.edu.cn/CRAN/src/contrib/shinyWidgets_0.9.1.tar.gz'
+#9 2.676 begin installing package ‘shinydashboard’
+#9 2.677 begin installing package ‘shinythemes’
+#9 2.677 begin installing package ‘shinyjs’
+#9 2.678 begin installing package ‘shinyWidgets’
+#9 6.080 * installing *source* package ‘shinyjs’ ...
+#9 6.080 ** this is package ‘shinyjs’ version ‘2.1.1’
+#9 6.080 ** package ‘shinyjs’ successfully unpacked and MD5 sums checked
+#9 6.080 ** using staged installation
+#9 6.080 ** R
+#9 6.080 ** inst
+#9 6.080 ** byte-compile and prepare package for lazy loading
+#9 6.080 ** help
+#9 6.080 *** installing help indices
+#9 6.080 ** building package indices
+#9 6.080 ** installing vignettes
+#9 6.080 ** testing if installed package can be loaded from temporary location
+#9 6.080 ** testing if installed package can be loaded from final location
+#9 6.080 ** testing if installed package keeps a record of temporary installation path
+#9 6.080 * DONE (shinyjs)
+#9 6.752 * installing *source* package ‘shinythemes’ ...
+#9 6.752 ** this is package ‘shinythemes’ version ‘1.2.0’
+#9 6.752 ** package ‘shinythemes’ successfully unpacked and MD5 sums checked
+#9 6.752 ** using staged installation
+#9 6.752 ** R
+#9 6.752 ** inst
+#9 6.752 ** byte-compile and prepare package for lazy loading
+#9 6.752 ** help
+#9 6.752 *** installing help indices
+#9 6.752 ** building package indices
+#9 6.752 ** testing if installed package can be loaded from temporary location
+#9 6.752 ** testing if installed package can be loaded from final location
+#9 6.752 ** testing if installed package keeps a record of temporary installation path
+#9 6.752 * DONE (shinythemes)
+#9 7.512 * installing *source* package ‘shinydashboard’ ...
+#9 7.512 ** this is package ‘shinydashboard’ version ‘0.7.3’
+#9 7.512 ** package ‘shinydashboard’ successfully unpacked and MD5 sums checked
+#9 7.512 ** using staged installation
+#9 7.512 ** R
+#9 7.512 ** inst
+#9 7.512 ** byte-compile and prepare package for lazy loading
+#9 7.512 ** help
+#9 7.512 *** installing help indices
+#9 7.512 ** building package indices
+#9 7.512 ** testing if installed package can be loaded from temporary location
+#9 7.512 ** testing if installed package can be loaded from final location
+#9 7.512 ** testing if installed package keeps a record of temporary installation path
+#9 7.512 * DONE (shinydashboard)
+#9 12.82 * installing *source* package ‘shinyWidgets’ ...
+#9 12.82 ** this is package ‘shinyWidgets’ version ‘0.9.1’
+#9 12.82 ** package ‘shinyWidgets’ successfully unpacked and MD5 sums checked
+#9 12.82 ** using staged installation
+#9 12.82 ** R
+#9 12.82 ** data
+#9 12.82 *** moving datasets to lazyload DB
+#9 12.82 ** inst
+#9 12.82 ** byte-compile and prepare package for lazy loading
+#9 12.82 ** help
+#9 12.82 *** installing help indices
+#9 12.82 *** copying figures
+#9 12.82 ** building package indices
+#9 12.82 ** testing if installed package can be loaded from temporary location
+#9 12.82 ** testing if installed package can be loaded from final location
+#9 12.82 ** testing if installed package keeps a record of temporary installation path
+#9 12.82 * DONE (shinyWidgets)
+#9 12.83 
+#9 12.83 The downloaded source packages are in
+#9 12.83 	‘/tmp/RtmpmgI0ex/downloaded_packages’
+#9 DONE 13.0s
+
+#10 [ 6/12] RUN echo "www-port=8787" >> /etc/rstudio/rserver.conf     && echo "auth-minimum-user-id=1000" >> /etc/rstudio/rserver.conf     && echo "session-default-working-dir=/data" >> /etc/rstudio/rsession.conf     && echo "RETICULATE_PYTHON=/opt/venv/bin/python" >> /usr/local/lib/R/etc/Renviron.site
+#10 DONE 0.4s
+
+#11 [ 7/12] COPY external_files/ScType /usr/local/lib/R/site-library/ScType
+#11 DONE 0.3s
+
+#12 [ 8/12] COPY external_files/RaceID /usr/local/lib/R/site-library/RaceID
+#12 DONE 0.2s
+
+#13 [ 9/12] RUN echo '# ScType entry point' > /usr/local/lib/R/site-library/ScType/R/ScType.R     && echo 'source("/usr/local/lib/R/site-library/ScType/R/sctype_wrapper.R")' >> /usr/local/lib/R/site-library/ScType/R/ScType.R
+#13 DONE 0.5s
+
+#14 [10/12] RUN rm -rf /tmp/* /var/tmp/* /root/.cache/R /root/.cache/pip
+#14 DONE 0.5s
+
+#15 [11/12] COPY --chmod=755 entrypoint.sh /usr/local/bin/entrypoint.sh
+#15 DONE 0.1s
+
+#16 [12/12] WORKDIR /data
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 0.6s done
+#17 writing image sha256:a92cfed87ef47337538aca0653db01d1da8b6a674d5465d2e1ea71629b3fa58c done
+#17 naming to docker.io/library/rbio_r46:gpu-final done
+#17 DONE 0.6s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "JUPYTER_TOKEN") (line 22)
+[OK] rbio_r46:gpu-final 构建成功
+
+[2026-11-25 06:27:50] Stage 4: 最终镜像构建成功
+
+生成的镜像:
+rbio:latest                                                  fc220d2e602b       36.8GB             0B   U    
+rbio:latest-pixi                                             c6d64ddbb2e8       55.8GB             0B        
+rbio_r46:R                                                   f58b7d87e662       15.5GB             0B        
+rbio_r46:R-1                                                 89de4417a0fe       8.97GB             0B        
+rbio_r46:R-10                                                fde9d9569ee8       13.9GB             0B        
+rbio_r46:R-11                                                482551edee52       13.9GB             0B        
+rbio_r46:R-12                                                1f52f1f4b77f       14.4GB             0B        
+rbio_r46:R-13                                                3ead57e52e01       14.6GB             0B        
+rbio_r46:R-14                                                6bb32470fb1c       15.5GB             0B        
+rbio_r46:R-2                                                 57558f91670f       13.1GB             0B        
+rbio_r46:R-3                                                 71d0ede0e0ef       13.4GB             0B        
+rbio_r46:R-4                                                 fe7f2afb18fc       13.5GB             0B        
+rbio_r46:R-5                                                 16c2d98ce30f       13.5GB             0B        
+rbio_r46:R-6                                                 0281fb0f76af       13.5GB             0B        
+rbio_r46:R-7                                                 55d94ba48db0       13.5GB             0B        
+rbio_r46:R-8                                                 1c065d4a6788       13.8GB             0B        
+rbio_r46:R-9                                                 9e1464833498       13.8GB             0B        
+rbio_r46:base                                                9fbc3d4b4464       7.97GB             0B        
+rbio_r46:base-1                                              68fc31a91ebb       5.77GB             0B        
+rbio_r46:base-2                                              a35df3d65233       6.18GB             0B        
+rbio_r46:base-3                                              48b2af8c1c69       6.64GB             0B        
+rbio_r46:base-4                                              cff47b8ad77f       7.97GB             0B        
+rbio_r46:gpu                                                 89838ebc1090       56.9GB             0B        
+rbio_r46:gpu-final                                           a92cfed87ef4         57GB             0B        
+rbio_r46:latest                                              a3ae87aa9322       55.7GB             0B        
+
+========================================
+[2026-11-25 06:27:50] 构建任务完成
+========================================
+
+可用镜像:
+rbio_r46:R                                                   f58b7d87e662       15.5GB             0B        
+rbio_r46:R-1                                                 89de4417a0fe       8.97GB             0B        
+rbio_r46:R-10                                                fde9d9569ee8       13.9GB             0B        
+rbio_r46:R-11                                                482551edee52       13.9GB             0B        
+rbio_r46:R-12                                                1f52f1f4b77f       14.4GB             0B        
+rbio_r46:R-13                                                3ead57e52e01       14.6GB             0B        
+rbio_r46:R-14                                                6bb32470fb1c       15.5GB             0B        
+rbio_r46:R-2                                                 57558f91670f       13.1GB             0B        
+rbio_r46:R-3                                                 71d0ede0e0ef       13.4GB             0B        
+rbio_r46:R-4                                                 fe7f2afb18fc       13.5GB             0B        
+rbio_r46:R-5                                                 16c2d98ce30f       13.5GB             0B        
+rbio_r46:R-6                                                 0281fb0f76af       13.5GB             0B        
+rbio_r46:R-7                                                 55d94ba48db0       13.5GB             0B        
+rbio_r46:R-8                                                 1c065d4a6788       13.8GB             0B        
+rbio_r46:R-9                                                 9e1464833498       13.8GB             0B        
+rbio_r46:base                                                9fbc3d4b4464       7.97GB             0B        
+rbio_r46:base-1                                              68fc31a91ebb       5.77GB             0B        
+rbio_r46:base-2                                              a35df3d65233       6.18GB             0B        
+rbio_r46:base-3                                              48b2af8c1c69       6.64GB             0B        
+rbio_r46:base-4                                              cff47b8ad77f       7.97GB             0B        
+rbio_r46:gpu                                                 89838ebc1090       56.9GB             0B        
+rbio_r46:gpu-final                                           a92cfed87ef4         57GB             0B        
+rbio_r46:latest                                              a3ae87aa9322       55.7GB             0B        
+
+运行示例:
+  # CPU 版本
+  docker run --gpus all -d -p 8787:8787 -p 8888:8888 -v /path/to/data:/data rbio_r46:gpu-final
+
+  # GPU 版本
+  docker run --gpus all -d -p 8787:8787 -p 8888:8888 -v /path/to/data:/data rbio_r46:gpu-final
+

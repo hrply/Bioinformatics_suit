@@ -1,0 +1,48 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Rbio_update.dockerfile
+#1 transferring dockerfile: 3.03kB done
+#1 WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ARG "GITHUB_TOKEN") (line 15)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/rbio:gpu
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/rbio:gpu
+#4 CACHED
+
+#5 [2/3] RUN . /opt/venv/bin/activate &&     CORE_PKGS="numpy pandas numba torch torchaudio torchvision torch-geometric rpy2 scvi-tools zarr dask distributed spatialdata tifffile numcodecs" &&     LOCK_STR="" &&     for pkg in $CORE_PKGS; do         VER=$(pip show $pkg 2>/dev/null | grep "^Version:" | awk '{print $2}');         [ -n "$VER" ] && LOCK_STR="$LOCK_STR $pkg==$VER";     done &&     echo "==================================================" &&     echo "🔒 锁定核心版本:$LOCK_STR" &&     echo "==================================================" &&     uv pip install --no-cache $LOCK_STR     "cuvs-cu13==26.2.*"
+#5 13.12 ==================================================
+#5 13.12 🔒 锁定核心版本: numpy==2.2.6 pandas==2.3.3 numba==0.61.2 torch==2.10.0+cu130 torchaudio==2.10.0+cu130 torchvision==0.25.0+cu130 torch-geometric==2.7.0 rpy2==3.6.5 scvi-tools==1.4.2 zarr==3.1.5 dask==2026.1.1 distributed==2026.1.1 spatialdata==0.7.2 tifffile==2026.3.3 numcodecs==0.16.5
+#5 13.12 ==================================================
+#5 13.22 Using Python 3.12.3 environment at: /opt/venv
+#5 95.12 Resolved 175 packages in 1m 21s
+#5 95.13    Building libcuvs-cu13==26.2.0
+#5 95.13    Building cuvs-cu13==26.2.0
+#5 99.62       Built cuvs-cu13==26.2.0
+#5 157.2       Built libcuvs-cu13==26.2.0
+#5 157.9 Prepared 3 packages in 1m 02s
+#5 157.9 Uninstalled 1 package in 1ms
+#5 158.2 Installed 3 packages in 330ms
+#5 158.2  - cuda-toolkit==13.2.0
+#5 158.2  + cuda-toolkit==13.0.2
+#5 158.2  + cuvs-cu13==26.2.0
+#5 158.2  + libcuvs-cu13==26.2.0
+#5 DONE 158.6s
+
+#6 [3/3] RUN rm -rf /tmp/* /var/tmp/* /root/.cache/pip /var/lib/apt/lists/*
+#6 DONE 0.3s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 1.0s done
+#7 writing image sha256:24e21d73085e168fa453a3af56236da6587300442b453655c2f6ce06b887e19b done
+#7 naming to docker.io/library/rbio:gpuv2 done
+#7 DONE 1.0s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ARG "GITHUB_TOKEN") (line 15)
