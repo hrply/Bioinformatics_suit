@@ -291,6 +291,15 @@ fi
 # 构建函数
 # =============================================================================
 
+# 日志脱敏：移除构建参数中的 token 明文，避免凭据被写入构建日志
+redact_token() {
+    local text="$1"
+    if [[ -n "${GITHUB_TOKEN}" ]]; then
+        text="${text//${GITHUB_TOKEN}/***REMOVED***}"
+    fi
+    printf '%s' "${text}"
+}
+
 # 通用构建参数生成函数
 generate_build_args() {
     local args=""
@@ -334,7 +343,7 @@ build_base() {
     local build_args=$(generate_build_args)
 
     echo "日志文件: ${logfile}"
-    echo "构建参数: ${build_args}"
+    echo "构建参数: $(redact_token "${build_args}")"
 
     # 定义阶段列表 (target name, 镜像名称)
     local stages=(
@@ -383,7 +392,7 @@ build_R() {
 
     local build_args=$(generate_build_args)
     echo "日志文件: ${logfile}"
-    echo "构建参数: ${build_args}"
+    echo "构建参数: $(redact_token "${build_args}")"
 
     # 定义阶段列表 (target name, 镜像名称)
     local stages=(
@@ -442,7 +451,7 @@ build_cpu() {
 
     local build_args=$(generate_build_args)
     echo "日志文件: ${logfile}"
-    echo "构建参数: ${build_args}"
+    echo "构建参数: $(redact_token "${build_args}")"
 
     if ! docker build --ssh default -f "${SCRIPT_DIR}/Rbio_cpu.dockerfile" \
         -t rbio:cpubase \
@@ -471,7 +480,7 @@ build_gpu() {
 
     local build_args=$(generate_build_args)
     echo "日志文件: ${logfile}"
-    echo "构建参数: ${build_args}"
+    echo "构建参数: $(redact_token "${build_args}")"
 
     if ! docker build --ssh default -f "${SCRIPT_DIR}/Rbio_gpu.dockerfile" \
         -t rbio:gpu \
@@ -499,7 +508,7 @@ build_gpu_final() {
 
     local build_args=$(generate_build_args)
     echo "日志文件: ${logfile}"
-    echo "构建参数: ${build_args}"
+    echo "构建参数: $(redact_token "${build_args}")"
 
     if ! docker build --ssh default -f "${SCRIPT_DIR}/Rbio_gpu_final.dockerfile" \
         -t rbio:gpu \
@@ -522,7 +531,7 @@ build_final() {
     local build_args=$(generate_build_args)
 
     echo "日志文件: ${logfile}"
-    echo "构建参数: ${build_args}"
+    echo "构建参数: $(redact_token "${build_args}")"
 
     # 根据 BUILD_GPU 选择构建 CPU 或 GPU 最终镜像
     if [[ "${BUILD_GPU}" == "true" ]]; then

@@ -1,2 +1,4 @@
 *.tar.gz
 *.tar
+*.log
+.github_token
