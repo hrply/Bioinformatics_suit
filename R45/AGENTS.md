@@ -14,6 +14,7 @@
 | Pixi sopa | `/opt/scverse/.pixi/envs/sopa/bin/python` | Python 3.12 |
 | Pixi pcdl | `/opt/scverse/.pixi/envs/pcdl/bin/python` | Python 3.12 |
 | Pixi delnx | `/opt/scverse/.pixi/envs/delnx/bin/python` | Python 3.12 |
+| scGPA (独立 workspace) | `/opt/scGPA/.pixi/envs/default/bin/python` | Python 3.12 |
 
 ---
 
@@ -35,6 +36,7 @@
 | ConsensusClusterPlus | Consensus clustering for subtype discovery |
 | CytoGLMM | Differential analysis of cytometry data using GLMM |
 | DESeq2 | Differential gene expression analysis with negative binomial models |
+| enrichR | Gene set enrichment analysis via the Enrichr API |
 | FlowSOM | Self-organizing map clustering for flow/mass cytometry |
 | Giotto | Spatial transcriptomics analysis toolkit |
 | GSVA | Gene set variation analysis for single-sample pathway scoring |
@@ -60,6 +62,8 @@
 | scater | Pre-processing, quality control and visualization for scRNA-seq |
 | scde | Bayesian differential expression for single-cell data |
 | scran | Normalization, clustering and differential expression for scRNA-seq |
+| scTenifoldKnk | In-silico gene knockout on single-cell GRN with up/down direction prediction (v2.0) |
+| scTenifoldNet | Construct and compare single-cell gene regulatory networks |
 | slingshot | Lineage inference and pseudotime ordering of single cells |
 | tradeSeq | Trajectory-based differential expression using GAMs |
 
@@ -110,7 +114,6 @@
 | pychromvar | Chromatin variability analysis for scATAC-seq |
 | pydeseq2 | Differential expression using DESeq2 method in Python |
 | pyreadr | Read R data files (.rds, .rda) in Python |
-| pyscenic | Gene regulatory network inference using SCENIC |
 | pytometry | Flow and mass cytometry data analysis in Python |
 | pytximport | Import transcript-level quantification to gene-level counts |
 | rectangle | Rectangular data embedding for single-cell analysis |
@@ -148,13 +151,16 @@ All use solve-group for shared dependency versions. Path: `/opt/scverse/.pixi/en
 |---|---|
 | bengrn | Gene regulatory network benchmarking toolkit |
 | cirrocumulus | Interactive visualization of large-scale single-cell data |
+| DrugReflector | Compound ranking from gene expression signatures (ensemble NN, checkpoints at /opt/drugreflector/checkpoints) |
 | dynamo-release | RNA velocity and vector field analysis for single cells |
+| GenKI | Virtual gene knockout inference via variational graph autoencoder |
 | gptbioinsightor | LLM-powered biological data interpretation |
 | graph-tool | Efficient network analysis and graph algorithms (conda) |
 | multivelo | Multi-omic RNA velocity integration |
 | omicverse | Multi-omic single-cell analysis platform |
 | pegasuspy | Demultiplexing, preprocessing and analysis of scRNA-seq |
 | pyCrossTalkeR | Ligand-receptor interaction analysis for single-cell data |
+| pySCENIC | Upstream TF activity screening via GRN inference (numpy2-patched 0.12.1) |
 | schist | Stochastic block model clustering for single-cell data |
 | vitessce | Interactive visualization of spatial omics data |
 
@@ -205,5 +211,14 @@ All use solve-group for shared dependency versions. Path: `/opt/scverse/.pixi/en
 | Package | Description |
 |---|---|
 | delnx | Neural network-based cell type classification for single cells |
+
+### scgpa (独立 workspace `/opt/scGPA`; anndata 0.12, numpy 2.4)
+
+TF→基因层面方向性补充。因 anndata>=0.12 / numpy 2.4 与 default env (anndata<0.11) 冲突而独立。
+Python: `/opt/scGPA/.pixi/envs/default/bin/python`；核心模块 `PYTHONPATH=/opt/scGPA/repo/backend/virtualcell_service/app`。
+
+| Package | Description |
+|---|---|
+| scGPA (dosedirko) | LLM-assisted directional virtual gene perturbation analysis from single-cell transcriptomes |
 
 > **Usage:** `docker exec rbio /opt/scverse/.pixi/envs/<env>/bin/python script.py` or inside container: `/opt/scverse/.pixi/envs/<env>/bin/python script.py`
