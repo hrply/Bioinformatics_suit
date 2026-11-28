@@ -215,6 +215,9 @@ FROM gpubase AS final
 
 COPY --from=pixi /opt/scverse/.pixi /opt/scverse/.pixi
 COPY --from=pixi /opt/scverse/pixi.toml /opt/scverse/pixi.toml
+# pixi CLI 一并带入 final 镜像（否则镜像只有 env 没有 pixi 命令,
+# 后续部署/排障需要 pixi 时会踩坑, 见 2026-11-28 R46 实测)
+COPY --from=pixi-bin /usr/local/bin/pixi /usr/local/bin/pixi
 
 WORKDIR /home/rstudio
 

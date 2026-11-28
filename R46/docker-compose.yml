@@ -16,7 +16,7 @@ services:
   # R-bio GPU Final - 单细胞分析环境 (GPU 加速)
   # -------------------------------------------------------------------------
   rbio-gpu:
-    image: rbio_r46:gpu-final
+    image: rbio_r46:latest
     container_name: rbio
     hostname: rbio
     command: /opt/venv/bin/jupyter lab --config=/home/${RSTUDIO_USER}/.jupyter/jupyter_server_config.py
