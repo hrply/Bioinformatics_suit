@@ -1,4 +1,0 @@
-local({
-  options(repos = c(CRAN = Sys.getenv("CRAN_URL", "https://cloud.r-project.org")))
-  options(BioC_mirror = Sys.getenv("BIOC_URL", "https://bioconductor.org"))
-})
