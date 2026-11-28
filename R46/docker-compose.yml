@@ -6,6 +6,10 @@
 # 使用方法:
 #   docker compose up -d          # 后台启动
 #   docker compose logs -f        # 查看日志
+
+# 项目名固定为 r45: 生产卷的命名空间是 compose 项目名(r45_*),
+# 部署入口从 R45 目录迁到本文件后必须保持同名, 才能继续挂载原有数据卷。
+name: r45
 #   docker compose down           # 停止并清理
 #   docker compose ps             # 查看状态
 #
@@ -16,7 +20,7 @@ services:
   # R-bio GPU Final - 单细胞分析环境 (GPU 加速)
   # -------------------------------------------------------------------------
   rbio-gpu:
-    image: rbio_r46:latest
+    image: rbio
     container_name: rbio
     hostname: rbio
     command: /opt/venv/bin/jupyter lab --config=/home/${RSTUDIO_USER}/.jupyter/jupyter_server_config.py
