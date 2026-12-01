@@ -5,6 +5,9 @@
 #   pySCENIC (numpy2 补丁) / scTenifoldKnk v2.0.0 (R) / GenKI / scGPA(独立pixi env)
 #   / DrugReflector(+checkpoints)
 #
+# 注意: 正式固化入口为 ../Rbio_update.dockerfile（update 惯例, ARG BASE_IMAGE）;
+#       本文件是当时构建 rbio:latest(f57dea4386c1) 的历史记录, 二者保持同步。
+#
 # 构建（context 只含 scripts/，极小）：
 #   cd R46/patches/tfko && docker build -t rbio_r46:tfko .
 #   # 验证 OK 后: docker tag rbio_r46:pre-tfko rbio_r46:latest(备份) 后 retag
